@@ -1,0 +1,448 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  height: 400px;
+  border-radius: 20px;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 15px 50px #000);
+  border-radius: 20px;
+  animation: rotating 4s linear infinite;
+  animation-delay: -1s;
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #2d2d39;
+  border-radius: 15px;
+  border: 8px solid #25252b;
+}
+
+.form-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: transparent;
+  overflow-y: auto;
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.form-header h2 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.icon {
+  font-size: 20px;
+  filter: drop-shadow(0 0 10px #ff69b4);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.input-group {
+  width: 100%;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  padding: 12px;
+  background: #3a3a3a;
+  border: 1px solid #555;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: 'Roboto', sans-serif;
+}
+
+.form-card input::placeholder,
+.form-card textarea::placeholder {
+  color: #aaa;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+  border-color: #ff69b4;
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+}
+
+.form-card textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-card button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(45deg, #ff69b4, #4169e1);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+.form-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+}
+
+.form-footer {
+  margin-top: 15px;
+  text-align: center;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.form-footer p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.form-footer .link {
+  color: #ff69b4;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.form-footer .link:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #ff69b4;
+}
+
+.forgot-password {
+  text-align: right;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.forgot-password .link {
+  color: #ff69b4;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.forgot-password .link:hover {
+  color: #fff;
+  text-shadow: 0 0 8px #ff69b4;
+}
+
+/* Profile page specific styles */
+.box.profile {
+  height: 550px;
+}
+
+/*Resume upload page */
+.box.resume-upload {
+  height: 600px;
+}
+
+.upload-section {
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.upload-area {
+  border: 2px dashed #555;
+  border-radius: 12px;
+  padding: 60px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #3a3a3a;
+  margin-bottom: 15px;
+}
+
+.upload-area:hover {
+  border-color: #ff69b4;
+  background: #444;
+}
+
+.upload-area.dragover {
+  border-color: #ff69b4;
+  background: #444;
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+}
+
+.upload-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 10px #ff69b4);
+}
+
+.upload-area p {
+  color: #fff;
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.upload-subtitle {
+  color: #aaa !important;
+  font-size: 14px !important;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #3a3a3a;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.file-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.file-name {
+  color: #fff;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.file-size {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.remove-file {
+  background: #ff4757;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.remove-file:hover {
+  background: #ff3742;
+  transform: scale(1.1);
+}
+
+.extracted-skills {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.extracted-skills h3 {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.skill-tag {
+  background: linear-gradient(45deg, #ff69b4, #4169e1);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.4);
+}
+
+.skill-tag.selected {
+  background: linear-gradient(45deg, #4169e1, #ff69b4);
+  box-shadow: 0 0 10px rgba(65, 105, 225, 0.5);
+}
+
+.add-to-profile {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(45deg, #4169e1, #ff69b4);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-to-profile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(65, 105, 225, 0.4);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.skip-btn, .upload-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.skip-btn {
+  background: #555;
+  color: #fff;
+}
+
+.skip-btn:hover {
+  background: #666;
+  transform: translateY(-2px);
+}
+
+.upload-btn {
+  background: linear-gradient(45deg, #ff69b4, #4169e1);
+  color: #fff;
+}
+
+.upload-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+}
+
+.upload-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@keyframes rotating {
+  0% {
+    background: linear-gradient(45deg, #ff69b4, #4169e1, #ff69b4, #4169e1);
+    background-size: 400% 400%;
+    background-position: 0% 50%;
+  }
+  50% {
+    background: linear-gradient(45deg, #4169e1, #ff69b4, #4169e1, #ff69b4);
+    background-size: 400% 400%;
+    background-position: 100% 50%;
+  }
+  100% {
+    background: linear-gradient(45deg, #ff69b4, #4169e1, #ff69b4, #4169e1);
+    background-size: 400% 400%;
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 5px #ff69b4);
+  }
+  to {
+    filter: drop-shadow(0 0 15px #ff69b4) drop-shadow(0 0 25px #ff69b4);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .box {
+    max-width: 300px;
+    height: 400px;
+  }
+  
+  .box.profile {
+    height: 550px;
+  }
+  
+  .form-card {
+    padding: 25px 15px;
+  }
+  
+  .form-header h2 {
+    font-size: 20px;
+  }
+  
+  .form-card input,
+  .form-card textarea {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+  

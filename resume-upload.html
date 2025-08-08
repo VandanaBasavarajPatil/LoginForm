@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Upload - Skill Gap Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="box resume-upload">
+      <form id="resumeForm" class="form-card">
+        <div class="form-header">
+          <i class="icon speaker"></i>
+          <h2>RESUME UPLOAD</h2>
+          <i class="icon heart"></i>
+        </div>
+        
+        <div class="upload-section">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📄</div>
+            <p>Drag & Drop your PDF resume here</p>
+            <p class="upload-subtitle">or click to browse</p>
+            <input type="file" id="resumeFile" accept=".pdf" style="display: none;">
+          </div>
+          
+          <div class="file-info" id="fileInfo" style="display: none;">
+            <div class="file-details">
+              <span class="file-name" id="fileName"></span>
+              <span class="file-size" id="fileSize"></span>
+            </div>
+            <button type="button" class="remove-file" id="removeFile">✕</button>
+          </div>
+        </div>
+
+        <div class="extracted-skills" id="extractedSkills" style="display: none;">
+          <h3>Extracted Skills</h3>
+          <div class="skills-container" id="skillsContainer">
+            <!-- Skills will be populated here -->
+          </div>
+          <button type="button" class="add-to-profile" id="addToProfile">Add Skills to Profile</button>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="skip-btn" onclick="window.location.href='skill-analysis.html'">Skip & Continue</button>
+          <button type="submit" class="upload-btn" disabled>Process Resume</button>
+        </div>
+        
+        <div class="form-footer">
+          <p><a href="profile.html" class="link"></a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="resume-upload.js"></script>
+</body>
+</html> 
