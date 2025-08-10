@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Your Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0f12">
+  <meta name="description" content="CareerAI - Build Your Profile">
+</head>
+<body class="dashboard">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">CA</div>
+        <span>CareerAI</span>
+    
+      
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div class="page-icon">👤</div>
+        <div class="page-titles">
+          <h1>Build Your Profile</h1>
+          <p>Tell us about yourself to get personalized recommendations</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <form id="buildProfileForm" class="profile-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+            </div>
+            <div class="field">
+              <label for="emailAddress">Email Address</label>
+              <input type="email" id="emailAddress" name="emailAddress" placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+              <label for="experienceLevel">Experience Level</label>
+              <select id="experienceLevel" name="experienceLevel" required>
+                <option value="">Select experience level</option>
+                <option value="beginner">Beginner (0-1 years)</option>
+                <option value="intermediate">Intermediate (2-4 years)</option>
+                <option value="advanced">Advanced (5+ years)</option>
+                <option value="expert">Expert (10+ years)</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="skills">Skills (Press Enter to add)</label>
+              <textarea id="skills" name="skills" placeholder="Type a skill and press Enter" rows="3" required></textarea>
+            </div>
+
+            <div class="field span-2">
+              <label for="educationBackground">Education Background</label>
+              <textarea id="educationBackground" name="educationBackground" placeholder="Describe your educational background" rows="4" required></textarea>
+            </div>
+
+            <div class="field span-2">
+              <label for="careerInterests">Career Interests</label>
+              <textarea id="careerInterests" name="careerInterests" placeholder="What type of work interests you most?" rows="4" required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions end">
+            <button class="btn primary" type="submit">Continue</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="build-profile.js"></script>
+</body>
+</html>

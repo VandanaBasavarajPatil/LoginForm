@@ -7,22 +7,23 @@
 
 body {
   font-family: 'Roboto', sans-serif;
-  background: #1a1a1a;
+  background: #0b0f12;
+  color: #e5e7eb;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
 }
 
-.container {
-  width: 100%;
-  max-width: 400px;
-  padding: 20px;
+/* Utility: center page content vertically and horizontally */
+.center-page {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 100vh;
 }
+
+/* Keep auth pages compact while centered */
+.center-page .container { max-width: 400px; width: 100%; }
+
+.container { display: flex; align-items: center; justify-content: center; padding: 20px; }
 
 .box {
   position: relative;
@@ -57,7 +58,7 @@ body {
   z-index: 10;
   width: 100%;
   height: 100%;
-  padding: 25px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -83,6 +84,19 @@ body {
   text-align: center;
 }
 
+.form-subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.form-subtitle p {
+  color: #aaa;
+  font-size: 14px;
+  margin: 0;
+}
+
 .icon {
   font-size: 20px;
   filter: drop-shadow(0 0 10px #ff69b4);
@@ -96,6 +110,7 @@ body {
 }
 
 .form-card input,
+.form-card select,
 .form-card textarea {
   width: 100%;
   padding: 12px;
@@ -110,14 +125,25 @@ body {
 }
 
 .form-card input::placeholder,
+.form-card select,
 .form-card textarea::placeholder {
   color: #aaa;
 }
 
 .form-card input:focus,
+.form-card select:focus,
 .form-card textarea:focus {
   border-color: #ff69b4;
   box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+}
+
+.form-card select {
+  cursor: pointer;
+}
+
+.form-card select option {
+  background: #3a3a3a;
+  color: #fff;
 }
 
 .form-card textarea {
@@ -136,7 +162,7 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  margin-top: 10px;
+  margin-top: 20px;
   flex-shrink: 0;
 }
 
@@ -146,7 +172,7 @@ body {
 }
 
 .form-footer {
-  margin-top: 15px;
+  margin-top: 20px;
   text-align: center;
   width: 100%;
   flex-shrink: 0;
@@ -188,12 +214,61 @@ body {
   text-shadow: 0 0 8px #ff69b4;
 }
 
-/* Profile page specific styles */
 .box.profile {
-  height: 550px;
+  height: 450px;
 }
 
-/*Resume upload page */
+.box.build-profile { height: auto; }
+
+/* Dashboard shell */
+.app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.sidebar { background:#0f1418; border-right:1px solid #1f2937; padding:20px 16px; position:sticky; top:0; height:100vh; }
+.brand { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.brand-icon { width:32px; height:32px; border-radius:8px; background:linear-gradient(180deg,#111827,#0b0f12); border:1px solid #1f2937; display:flex; align-items:center; justify-content:center; font-weight:700; color:#a78bfa; }
+.nav{ display:flex; flex-direction:column; gap:8px; }
+.nav-item{ color:#9ca3af; text-decoration:none; padding:10px 12px; border-radius:8px; border:1px solid transparent; }
+.nav-item:hover{ background:#0b0f12; border-color:#1f2937; color:#e5e7eb; }
+.nav-item.active{ background:#0b0f12; border-color:#1f2937; color:#e5e7eb; }
+.nav-item.danger{ color:#f87171; }
+
+.main{ padding:28px; }
+.page-header{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.page-icon{ width:40px; height:40px; border-radius:10px; background:linear-gradient(180deg,#111827,#0b0f12); border:1px solid #1f2937; display:flex; align-items:center; justify-content:center; }
+.page-titles h1{ font-size:22px; font-weight:700; color:#e5e7eb; }
+.page-titles p{ color:#9ca3af; font-size:14px; }
+
+.card{ background:linear-gradient(180deg,#111827,#0b0f12); border:1px solid #1f2937; border-radius:14px; padding:18px; }
+.profile-form{ display:flex; flex-direction:column; gap:16px; }
+.form-grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px; }
+.field{ display:flex; flex-direction:column; gap:8px; }
+.field label{ color:#9ca3af; font-size:12px; }
+.span-2{ grid-column: span 2; }
+
+.profile-form input, .profile-form select, .profile-form textarea{
+  background:#0b0f12; border:1px solid #1f2937; color:#e5e7eb; border-radius:10px; padding:10px 12px; outline:none;
+}
+.profile-form input:focus, .profile-form select:focus, .profile-form textarea:focus{ border-color:#374151; box-shadow:0 0 0 3px rgba(99,102,241,0.15); }
+
+.form-actions.end{ display:flex; justify-content:flex-end; }
+.btn{ border:none; border-radius:10px; padding:10px 14px; cursor:pointer; font-weight:600; }
+.btn.primary{ background:#111827; color:#e5e7eb; border:1px solid #1f2937; }
+.btn.primary:hover{ background:#0b0f12; }
+
+/* Quiz page */
+.quiz-card{ background:linear-gradient(180deg,#111827,#0b0f12); border:1px solid #1f2937; border-radius:14px; padding:22px; }
+.quiz-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.quiz-title{ display:flex; align-items:center; gap:12px; }
+.quiz-icon{ width:40px; height:40px; border-radius:10px; background:linear-gradient(180deg,#111827,#0b0f12); border:1px solid #1f2937; display:flex; align-items:center; justify-content:center; color:#a78bfa; font-weight:700; }
+.quiz-progress{ width:100%; height:8px; background:#111827; border:1px solid #1f2937; border-radius:999px; overflow:hidden; }
+.quiz-progress > .bar{ height:100%; background:linear-gradient(90deg,#ec4899,#8b5cf6); width:0%; transition:width .3s ease; }
+.quiz-q{ font-size:28px; font-weight:800; color:#e5e7eb; text-align:center; margin:22px 0; }
+.quiz-options{ display:flex; flex-direction:column; gap:14px; }
+.quiz-option{ display:flex; align-items:center; gap:12px; padding:16px; border-radius:12px; border:1px solid #1f2937; background:#0b0f12; cursor:pointer; }
+.quiz-option:hover{ border-color:#374151; }
+.quiz-option input{ accent-color:#8b5cf6; }
+.quiz-footer{ display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+.btn.ghost{ background:transparent; color:#9ca3af; border:1px solid #1f2937; }
+
 .box.resume-upload {
   height: 600px;
 }
@@ -294,9 +369,9 @@ body {
 
 .extracted-skills h3 {
   color: #fff;
-  font-size: 18px;
   margin-bottom: 15px;
-  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .skills-container {
@@ -307,30 +382,30 @@ body {
 }
 
 .skill-tag {
-  background: linear-gradient(45deg, #ff69b4, #4169e1);
-  color: #fff;
-  padding: 6px 12px;
+  background: #3a3a3a;
+  border: 1px solid #555;
   border-radius: 20px;
+  padding: 8px 16px;
+  color: #fff;
   font-size: 12px;
-  font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .skill-tag:hover {
-  transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.4);
+  background: #444;
+  border-color: #ff69b4;
 }
 
 .skill-tag.selected {
-  background: linear-gradient(45deg, #4169e1, #ff69b4);
-  box-shadow: 0 0 10px rgba(65, 105, 225, 0.5);
+  background: linear-gradient(45deg, #ff69b4, #4169e1);
+  border-color: #ff69b4;
 }
 
 .add-to-profile {
   width: 100%;
-  padding: 10px;
-  background: linear-gradient(45deg, #4169e1, #ff69b4);
+  padding: 12px;
+  background: linear-gradient(45deg, #ff69b4, #4169e1);
   border: none;
   border-radius: 8px;
   color: #fff;
@@ -338,11 +413,12 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  margin-bottom: 15px;
 }
 
 .add-to-profile:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(65, 105, 225, 0.4);
+  box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
 }
 
 .form-actions {
@@ -416,7 +492,6 @@ body {
   }
 }
 
-/* Responsive design */
 @media (max-width: 480px) {
   .container {
     padding: 10px;
@@ -428,7 +503,11 @@ body {
   }
   
   .box.profile {
-    height: 550px;
+    height: 450px;
+  }
+  
+  .box.build-profile {
+    height: 700px;
   }
   
   .form-card {
@@ -440,6 +519,7 @@ body {
   }
   
   .form-card input,
+  .form-card select,
   .form-card textarea {
     font-size: 13px;
     padding: 10px;

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personality Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta name="color-scheme" content="dark">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">CA</div><span>CareerAI</span></div>
+      <nav class="nav">
+        
+      </nav>
+    </aside>
+    <main class="main">
+      <section class="quiz-card">
+        <div class="quiz-header">
+          <div class="quiz-title">
+            <div class="quiz-icon">🧠</div>
+            <div>
+              <h2 style="margin:0;color:#e5e7eb;">Personality Assessment</h2>
+              <p style="margin:0;color:#9ca3af;">Answer a few questions to understand your work style</p>
+            </div>
+          </div>
+          <div style="color:#9ca3af;"><span id="progressText">Question 1 of 5</span></div>
+        </div>
+        <div class="quiz-progress"><div class="bar" id="progressBar" style="width:0%"></div></div>
+
+        <h3 class="quiz-q" id="questionText">Loading...</h3>
+        <div class="quiz-options" id="options"></div>
+        <div class="quiz-footer">
+          <button class="btn ghost" id="btnBack" disabled>Back</button>
+          <button class="btn primary" id="btnNext">Next</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="quiz.js"></script>
+  <script>
+    // Simple guard: require login token
+    const token = localStorage.getItem('authToken');
+    if (!token) window.location.href = 'index.html';
+  </script>
+</body>
+</html>
+
+
+

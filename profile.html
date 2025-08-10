@@ -10,13 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="center-page">
   <div class="container">
     <div class="box profile">
       <form id="loginForm" class="form-card">
         <div class="form-header">
           <i class="icon speaker"></i>
-          <h2>PROFILE</h2>
+          <h2>Create Account</h2>
           <i class="icon heart"></i>
         </div>
         
@@ -24,23 +24,19 @@
           <input type="text" id="name" name="name" placeholder="Your full name" required>
         </div>
 
-                 <div class="input-group">
-           <input type="email" id="email" name="email" placeholder="you@example.com" required>
-         </div>
+        <div class="input-group">
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
          
-         <div class="input-group">
-           <input type="password" id="password" name="password" placeholder="Create a password" required>
-         </div>
-
         <div class="input-group">
-          <input type="text" id="career-goal" name="careerGoal" placeholder="Your career aspiration" required>
+          <input type="password" id="password" name="password" placeholder="Create a password" required>
         </div>
 
         <div class="input-group">
-          <textarea id="skills" name="skills" placeholder="List your skills separated by commas" rows="3" required></textarea>
+          <input type="password" id="confirm-password" name="confirmPassword" placeholder="Confirm password" required>
         </div>
 
-        <button type="submit">Submit Profile</button>
+        <button type="submit">Submit</button>
         
         <div class="form-footer">
           <p>Already have an account? <a href="index.html" class="link">Login</a></p>

@@ -35,9 +35,9 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
         localStorage.setItem('authToken', result.token);
         localStorage.setItem('userData', JSON.stringify(result.user));
         
-        alert('Login successful! Redirecting to resume upload...');
-        // Redirect to resume upload page
-        window.location.href = 'resume-upload.html';
+        // Always go to Build Profile after login per requirements
+        alert('Login successful! Please complete your profile.');
+        window.location.href = 'build-profile.html';
       } else {
         // Show error message from backend
         alert(result.message || 'Login failed!');

@@ -5,12 +5,17 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value.trim();
-    const careerGoal = document.getElementById('career-goal').value.trim();
-    const skills = document.getElementById('skills').value.trim();
+    const confirmPassword = document.getElementById('confirm-password').value.trim();
   
     // Validate input
-    if (!name || !email || !password || !careerGoal || !skills) {
+    if (!name || !email || !password || !confirmPassword) {
       alert('Please fill in all fields!');
+      return;
+    }
+
+    // Check if passwords match
+    if (password !== confirmPassword) {
+      alert('Passwords do not match!');
       return;
     }
 
@@ -18,8 +23,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
       name: name,
       email: email,
       password: password,
-      careerGoal: careerGoal,
-      skills: skills.split(',').map(skill => skill.trim())
+      skills: []
     };
   
     console.log('User Profile:', userProfile);
@@ -41,9 +45,9 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
         localStorage.setItem('authToken', result.token);
         localStorage.setItem('userData', JSON.stringify(result.user));
         
-        alert('Profile created successfully! You can now login with your email and password.');
-        // Redirect to login page
-        window.location.href = 'index.html';
+        alert('Account created successfully! Please complete your profile.');
+        // Redirect to build profile page
+        window.location.href = 'build-profile.html';
       } else {
         // Show error message from backend
         alert(result.message || 'Profile creation failed!');

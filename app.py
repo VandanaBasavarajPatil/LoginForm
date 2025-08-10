@@ -6,13 +6,18 @@ import jwt
 import datetime
 import os
 from functools import wraps
+from sqlalchemy import text
 
 app = Flask(__name__)
 CORS(app)
 
 # Configuration
 app.config['SECRET_KEY'] = 'your-super-secret-jwt-key-change-this-in-production'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:vandanapatil%4056@localhost/skill_gap_db'
+# Ensure instance dir exists and use absolute SQLite path
+project_root = os.path.dirname(os.path.abspath(__file__))
+sqlite_db_path = os.path.join(project_root, 'instance', 'skill_gap.db')
+os.makedirs(os.path.dirname(sqlite_db_path), exist_ok=True)
+app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{sqlite_db_path}'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -32,8 +37,12 @@ class User(db.Model):
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
-    career_goal = db.Column(db.String(200), nullable=False)
+    # Keep career_goal for compatibility with existing DB schema
+    career_goal = db.Column(db.String(200), nullable=False, default='')
+    experience_level = db.Column(db.String(50), nullable=True)
     skills = db.Column(db.Text)  # JSON string of skills
+    education_background = db.Column(db.Text)  # Educational background
+    career_interests = db.Column(db.Text)  # Career interests
     resume_skills = db.Column(db.Text)  # JSON string of resume skills
     created_at = db.Column(db.DateTime, default=datetime.datetime.utcnow)
 
@@ -80,7 +89,7 @@ def register():
         data = request.get_json()
         
         # Validation
-        if not all(key in data for key in ['name', 'email', 'password', 'careerGoal', 'skills']):
+        if not all(key in data for key in ['name', 'email', 'password']):
             return jsonify({'message': 'Missing required fields'}), 400
         
         # Check if user already exists
@@ -94,8 +103,8 @@ def register():
             name=data['name'],
             email=data['email'],
             password=hashed_password,
-            career_goal=data['careerGoal'],
-            skills=data['skills'] if isinstance(data['skills'], str) else ','.join(data['skills'])
+            career_goal='',  # Set empty string for career goal since it's removed
+            skills=data.get('skills', '') if isinstance(data.get('skills', ''), str) else ','.join(data.get('skills', []))
         )
         
         db.session.add(new_user)
@@ -106,7 +115,7 @@ def register():
             'user_id': new_user.id,
             'email': new_user.email,
             'exp': datetime.datetime.utcnow() + datetime.timedelta(hours=24)
-        }, app.config['SECRET_KEY'])
+        }, app.config['SECRET_KEY'], algorithm="HS256")
         
         return jsonify({
             'message': 'User registered successfully',
@@ -115,7 +124,6 @@ def register():
                 'id': new_user.id,
                 'name': new_user.name,
                 'email': new_user.email,
-                'careerGoal': new_user.career_goal,
                 'skills': new_user.skills.split(',') if new_user.skills else []
             }
         }), 201
@@ -141,7 +149,7 @@ def login():
             'user_id': user.id,
             'email': user.email,
             'exp': datetime.datetime.utcnow() + datetime.timedelta(hours=24)
-        }, app.config['SECRET_KEY'])
+        }, app.config['SECRET_KEY'], algorithm="HS256")
         
         return jsonify({
             'message': 'Login successful',
@@ -150,8 +158,10 @@ def login():
                 'id': user.id,
                 'name': user.name,
                 'email': user.email,
-                'careerGoal': user.career_goal,
-                'skills': user.skills.split(',') if user.skills else []
+                'experienceLevel': user.experience_level or '',
+                'skills': user.skills.split(',') if user.skills else [],
+                'educationBackground': user.education_background or '',
+                'careerInterests': user.career_interests or ''
             }
         })
         
@@ -166,8 +176,10 @@ def get_profile(current_user):
             'id': current_user.id,
             'name': current_user.name,
             'email': current_user.email,
-            'careerGoal': current_user.career_goal,
+            'experienceLevel': current_user.experience_level or '',
             'skills': current_user.skills.split(',') if current_user.skills else [],
+            'educationBackground': current_user.education_background or '',
+            'careerInterests': current_user.career_interests or '',
             'resumeSkills': current_user.resume_skills.split(',') if current_user.resume_skills else []
         })
         
@@ -180,12 +192,18 @@ def update_profile(current_user):
     try:
         data = request.get_json()
         
-        if 'name' in data:
-            current_user.name = data['name']
-        if 'careerGoal' in data:
-            current_user.career_goal = data['careerGoal']
+        if 'fullName' in data:
+            current_user.name = data['fullName']
+        if 'emailAddress' in data:
+            current_user.email = data['emailAddress']
+        if 'experienceLevel' in data:
+            current_user.experience_level = data['experienceLevel']
         if 'skills' in data:
             current_user.skills = data['skills'] if isinstance(data['skills'], str) else ','.join(data['skills'])
+        if 'educationBackground' in data:
+            current_user.education_background = data['educationBackground']
+        if 'careerInterests' in data:
+            current_user.career_interests = data['careerInterests']
         
         db.session.commit()
         
@@ -195,8 +213,10 @@ def update_profile(current_user):
                 'id': current_user.id,
                 'name': current_user.name,
                 'email': current_user.email,
-                'careerGoal': current_user.career_goal,
-                'skills': current_user.skills.split(',') if current_user.skills else []
+                'experienceLevel': current_user.experience_level or '',
+                'skills': current_user.skills.split(',') if current_user.skills else [],
+                'educationBackground': current_user.education_background or '',
+                'careerInterests': current_user.career_interests or ''
             }
         })
         
@@ -204,54 +224,12 @@ def update_profile(current_user):
         return jsonify({'message': 'Server error', 'error': str(e)}), 500
 
 @app.route('/upload-resume', methods=['POST'])
-@token_required
-def upload_resume(current_user):
-    try:
-        # Check if file was uploaded
-        if 'resume' not in request.files:
-            return jsonify({'message': 'No file uploaded'}), 400
-        
-        file = request.files['resume']
-        
-        # Check if file is valid
-        if file.filename == '':
-            return jsonify({'message': 'No file selected'}), 400
-        
-        if not file.filename.lower().endswith('.pdf'):
-            return jsonify({'message': 'Only PDF files are allowed'}), 400
-        
-        # Mock skill extraction (in real app, this would use AI/ML)
-        # For now, we'll return some common skills based on the filename
-        extracted_skills = ['JavaScript', 'React', 'Node.js', 'Python', 'MongoDB', 'Express.js', 'HTML5', 'CSS3']
-        
-        return jsonify({
-            'message': 'Resume uploaded and processed successfully',
-            'extractedSkills': extracted_skills
-        })
-        
-    except Exception as e:
-        return jsonify({'message': 'Server error', 'error': str(e)}), 500
+def deprecated_upload_resume():
+    return jsonify({'message': 'Endpoint removed'}), 410
 
 @app.route('/add-resume-skills', methods=['POST'])
-@token_required
-def add_resume_skills(current_user):
-    try:
-        data = request.get_json()
-        
-        if 'skills' not in data:
-            return jsonify({'message': 'Skills are required'}), 400
-        
-        # Update user's resume skills
-        current_user.resume_skills = data['skills'] if isinstance(data['skills'], str) else ','.join(data['skills'])
-        db.session.commit()
-        
-        return jsonify({
-            'message': 'Resume skills added successfully',
-            'resumeSkills': current_user.resume_skills.split(',') if current_user.resume_skills else []
-        })
-        
-    except Exception as e:
-        return jsonify({'message': 'Server error', 'error': str(e)}), 500
+def deprecated_add_resume_skills():
+    return jsonify({'message': 'Endpoint removed'}), 410
 
 @app.route('/job-roles', methods=['GET'])
 def get_job_roles():
@@ -348,4 +326,39 @@ def seed_data():
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
+        # Ensure table has all expected columns for both SQLite and MySQL
+        try:
+            engine_name = db.engine.name
+            with db.engine.connect() as connection:
+                if engine_name == 'sqlite':
+                    pragma_rows = connection.execute(text('PRAGMA table_info(`user`)')).fetchall()
+                    columns = [row[1] for row in pragma_rows]
+                    if 'career_goal' not in columns:
+                        connection.execute(text('ALTER TABLE `user` ADD COLUMN career_goal TEXT NOT NULL DEFAULT ""'))
+                    if 'experience_level' not in columns:
+                        connection.execute(text('ALTER TABLE `user` ADD COLUMN experience_level TEXT NULL'))
+                    if 'education_background' not in columns:
+                        connection.execute(text('ALTER TABLE `user` ADD COLUMN education_background TEXT NULL'))
+                    if 'career_interests' not in columns:
+                        connection.execute(text('ALTER TABLE `user` ADD COLUMN career_interests TEXT NULL'))
+                    if 'resume_skills' not in columns:
+                        connection.execute(text('ALTER TABLE `user` ADD COLUMN resume_skills TEXT NULL'))
+                else:
+                    columns = [row[0] for row in connection.execute(text('SHOW COLUMNS FROM `user`')).fetchall()]
+                    alter_statements = []
+                    if 'career_goal' not in columns:
+                        alter_statements.append('ADD COLUMN career_goal VARCHAR(200) NOT NULL DEFAULT ""')
+                    if 'experience_level' not in columns:
+                        alter_statements.append('ADD COLUMN experience_level VARCHAR(50) NULL')
+                    if 'education_background' not in columns:
+                        alter_statements.append('ADD COLUMN education_background TEXT NULL')
+                    if 'career_interests' not in columns:
+                        alter_statements.append('ADD COLUMN career_interests TEXT NULL')
+                    if 'resume_skills' not in columns:
+                        alter_statements.append('ADD COLUMN resume_skills TEXT NULL')
+                    if alter_statements:
+                        connection.execute(text(f'ALTER TABLE `user` {", ".join(alter_statements)}'))
+        except Exception as e:
+            # Log but do not crash app on migration attempt failure
+            print(f"Schema ensure warning: {e}")
     app.run(debug=True, host='0.0.0.0', port=5000)
